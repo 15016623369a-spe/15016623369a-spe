@@ -1,7 +1,7 @@
-<a href="https://github.com/15016623369a-spe/creditrisk-e2e"><img width="100%" src="./assets/weekly-gini.svg" alt="Jace · 四川大学应用统计 · CreditRisk 最后 15 周的 LightGBM 与评分卡 Gini 对比"></a>
+<a href="https://github.com/15016623369a-spe/creditrisk-e2e"><img width="100%" src="./assets/gini-study.svg" alt="Jace · 四川大学应用统计 · CreditRisk 最后 15 周的 LightGBM 与评分卡 Gini 对比"></a>
 
 <p align="center">
-  <a href="#统计建模">建模</a> &nbsp;·&nbsp; <a href="#视觉与信息融合">视觉与跟踪</a> &nbsp;·&nbsp; <a href="#agent-系统">Agent</a> &nbsp;·&nbsp; <a href="#应用与工具">应用</a> &nbsp;·&nbsp; <a href="#学习与复现">学习笔记</a>
+<a href="#统计建模"><img src="./assets/index-modeling.svg" alt="Modeling" width="20%"></a><a href="#视觉与信息融合"><img src="./assets/index-vision.svg" alt="Vision" width="20%"></a><a href="#agent-系统"><img src="./assets/index-agents.svg" alt="Agents" width="20%"></a><a href="#应用与工具"><img src="./assets/index-apps.svg" alt="Apps" width="20%"></a><a href="#学习与复现"><img src="./assets/index-notes.svg" alt="Notes" width="20%"></a>
 </p>
 
 我是 Jace，四川大学应用统计硕士研究生，研究方向是信息融合。最近在研究两个问题：模型把人排得更准，能给实际决策带来多少收益？给编程 Agent 多加一层工具，又该怎么判断它有没有用？
@@ -10,7 +10,7 @@
 
 ### [CreditRisk](https://github.com/15016623369a-spe/creditrisk-e2e)　跨周期信贷风险
 
-页头的两条线来自 Home Credit 的最后 **15 周**。我用 DuckDB 聚合约 152 万笔申请的历史记录，按审批时间把 92 周拆成训练、验证和留出期。分箱和 WOE 只在训练期拟合，漂移筛查与概率校准在留出期之前完成。
+页头用 Home Credit 最后 **15 周**的 Gini 画了两条曲线。上沿是 LightGBM，下沿是评分卡，中间的细线是插值。我用 DuckDB 聚合约 152 万笔申请的历史记录，按审批时间把 92 周拆成训练、验证和留出期。分箱和 WOE 只在训练期拟合，漂移筛查与概率校准在留出期之前完成。
 
 在 80% 通过率的离线模拟中，多表评分卡和调参后 LightGBM 对应的坏账率分别为 **1.08% 和 0.65%**。我把两种模型意见相反的申请单独拿出来，检查换入和换出人群的违约率。另一个发现是，删掉漂移特征可以降低分数 PSI，但在这组治理实验里，全特征基线的 Gini Stability 最高。
 
@@ -111,4 +111,4 @@ X-Learner 相对响应模型的 Qini 高 **0.0112**。但把触达比例固定�
 | [Ragent](https://github.com/15016623369a-spe/ragent) | Java RAG 系统如何并行召回关键词、向量和图谱结果，再用 RRF 合并排序。 | [nageoffer/ragent](https://github.com/nageoffer/ragent) |
 | [DocsGPT](https://github.com/15016623369a-spe/DocsGPT) | 多来源文档如何接入知识库，以及数据连接器、检索和问答服务如何协作。 | [arc53/DocsGPT](https://github.com/arc53/DocsGPT) |
 
-<p align="right"><sub><a href="#统计建模">↑ 返回项目起点</a></sub></p>
+<p align="right"><sub><a href="#start-of-content">↑ Back to top</a></sub></p>
