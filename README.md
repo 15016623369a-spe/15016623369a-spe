@@ -1,7 +1,7 @@
 <a href="https://github.com/15016623369a-spe/creditrisk-e2e"><img width="100%" src="./assets/gini-study.svg" alt="Jace · 四川大学应用统计 · CreditRisk 最后 15 周的 LightGBM 与评分卡 Gini 对比"></a>
 
 <p align="center">
-<a href="#统计建模"><img src="./assets/index-modeling.svg" alt="Modeling" width="20%"></a><a href="#视觉与信息融合"><img src="./assets/index-vision.svg" alt="Vision" width="20%"></a><a href="#agent-系统"><img src="./assets/index-agents.svg" alt="Agents" width="20%"></a><a href="#应用与工具"><img src="./assets/index-apps.svg" alt="Apps" width="20%"></a><a href="#学习与复现"><img src="./assets/index-notes.svg" alt="Notes" width="20%"></a>
+<a href="#user-content-统计建模"><img src="./assets/index-modeling.svg" alt="Modeling" width="20%"></a><a href="#user-content-视觉与信息融合"><img src="./assets/index-vision.svg" alt="Vision" width="20%"></a><a href="#user-content-agent-系统"><img src="./assets/index-agents.svg" alt="Agents" width="20%"></a><a href="#user-content-应用与工具"><img src="./assets/index-apps.svg" alt="Apps" width="20%"></a><a href="#user-content-学习与复现"><img src="./assets/index-notes.svg" alt="Notes" width="20%"></a>
 </p>
 
 我是 Jace，四川大学应用统计硕士研究生，研究方向是信息融合。最近在研究两个问题：模型把人排得更准，能给实际决策带来多少收益？给编程 Agent 多加一层工具，又该怎么判断它有没有用？
