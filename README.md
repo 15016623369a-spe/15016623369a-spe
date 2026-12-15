@@ -1,16 +1,20 @@
-<a href="https://github.com/15016623369a-spe/creditrisk-e2e"><img width="100%" src="./assets/gini-study.svg" alt="Jace · 四川大学应用统计 · CreditRisk 最后 15 周的 LightGBM 与评分卡 Gini 对比"></a>
+<img width="100%" src="./assets/jace.svg" alt="Jace. Applied Statistics · Machine Learning · AI Systems — Sichuan University">
 
 <p align="center">
 <a href="#user-content-统计建模"><img src="./assets/index-modeling.svg" alt="Modeling" width="20%"></a><a href="#user-content-视觉与信息融合"><img src="./assets/index-vision.svg" alt="Vision" width="20%"></a><a href="#user-content-agent-系统"><img src="./assets/index-agents.svg" alt="Agents" width="20%"></a><a href="#user-content-应用与工具"><img src="./assets/index-apps.svg" alt="Apps" width="20%"></a><a href="#user-content-学习与复现"><img src="./assets/index-notes.svg" alt="Notes" width="20%"></a>
 </p>
 
-我是 Jace，四川大学应用统计硕士研究生，研究方向是信息融合。最近在研究两个问题：模型把人排得更准，能给实际决策带来多少收益？给编程 Agent 多加一层工具，又该怎么判断它有没有用？
+我叫 Jace，在川大读应用统计硕士，研究方向是信息融合。
+
+我对新东西没什么抵抗力，尤其是附了代码的论文。看到有意思的模型就想跑个 demo，跑完又忍不住换几个随机种子，补个对照组，看看刚才让我兴奋的那点提升，有多少是运气。
+
+至于「就试半小时」，这大概是我做过最不靠谱的估计。
 
 ## 统计建模
 
 ### [CreditRisk](https://github.com/15016623369a-spe/creditrisk-e2e)　跨周期信贷风险
 
-页头用 Home Credit 最后 **15 周**的 Gini 画了两条曲线。上沿是 LightGBM，下沿是评分卡，中间的细线是插值。我用 DuckDB 聚合约 152 万笔申请的历史记录，按审批时间把 92 周拆成训练、验证和留出期。分箱和 WOE 只在训练期拟合，漂移筛查与概率校准在留出期之前完成。
+我用 DuckDB 聚合 Home Credit 约 152 万笔申请的历史记录，按审批时间划分 92 周数据，前 64 周训练，接下来 13 周验证，最后 15 周留作时间外测试。分箱和 WOE 只在训练期拟合，漂移筛查与概率校准在留出期之前完成。
 
 在 80% 通过率的离线模拟中，多表评分卡和调参后 LightGBM 对应的坏账率分别为 **1.08% 和 0.65%**。我把两种模型意见相反的申请单独拿出来，检查换入和换出人群的违约率。另一个发现是，删掉漂移特征可以降低分数 PSI，但在这组治理实验里，全特征基线的 Gini Stability 最高。
 
