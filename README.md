@@ -1,7 +1,7 @@
 <a href="https://github.com/15016623369a-spe/creditrisk-e2e"><img width="100%" src="./assets/weekly-gini.svg" alt="Jace · 四川大学应用统计 · CreditRisk 最后 15 周的 LightGBM 与评分卡 Gini 对比"></a>
 
 <p align="center">
-  <a href="#统计建模">统计建模</a>　 ·　 <a href="#视觉与信息融合">视觉与信息融合</a>　 ·　 <a href="#agent-系统">Agent 系统</a>　 ·　 <a href="#应用与工具">应用与工具</a>　 ·　 <a href="#学习与复现">学习与复现</a>
+  <a href="#统计建模">建模</a> &nbsp;·&nbsp; <a href="#视觉与信息融合">视觉与跟踪</a> &nbsp;·&nbsp; <a href="#agent-系统">Agent</a> &nbsp;·&nbsp; <a href="#应用与工具">应用</a> &nbsp;·&nbsp; <a href="#学习与复现">学习笔记</a>
 </p>
 
 我是 Jace，四川大学应用统计硕士研究生，研究方向是信息融合。最近在研究两个问题：模型把人排得更准，能给实际决策带来多少收益？给编程 Agent 多加一层工具，又该怎么判断它有没有用？
