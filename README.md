@@ -1,4 +1,4 @@
-<img width="100%" src="./assets/jace.svg" alt="Jace. Applied Statistics · Machine Learning · AI Systems — Sichuan University">
+<img width="100%" src="./assets/jace-mark.svg" alt="Jace. Applied Statistics · Machine Learning · AI Systems — Sichuan University">
 
 <p align="center">
 <a href="#user-content-统计建模"><img src="./assets/index-modeling.svg" alt="Modeling" width="20%"></a><a href="#user-content-视觉与信息融合"><img src="./assets/index-vision.svg" alt="Vision" width="20%"></a><a href="#user-content-agent-系统"><img src="./assets/index-agents.svg" alt="Agents" width="20%"></a><a href="#user-content-应用与工具"><img src="./assets/index-apps.svg" alt="Apps" width="20%"></a><a href="#user-content-学习与复现"><img src="./assets/index-notes.svg" alt="Notes" width="20%"></a>
