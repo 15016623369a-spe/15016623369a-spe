@@ -6,7 +6,7 @@
 
 我叫 Jace，在川大读应用统计硕士，研究信息融合。平时写代码，也撸铁。
 
-刚做完一组卧推，我最不想练的就是打字。和队友做 [FitCheck](https://github.com/15016623369a-spe/bojililun) 时，我从画交互稿一路写到数据库。选好动作，重量默认填上次的。记完一组，休息计时自动开始。
+刚做完一组卧推，我最不想练的就是打字。和队友做 [FitCheck](https://github.com/15016623369a-spe/bojililun) 时，我先画了交互稿，再把训练记录从界面做到数据库。选好动作，系统自动带出上次的重量。记完一组，休息计时自动开始。
 
 我也喜欢拆开新工具看它们怎么跑。写 [RepoLedger](https://github.com/15016623369a-spe/repoledger) 时，我会故意让 Agent 跑到一半崩掉，再翻日志看它重启后能不能接着干，有没有把同一件事干两遍。
 
@@ -96,7 +96,7 @@ RepoLedger 把 Git 仓库编成带源码出处的 Wiki，代码变更后只更�
 
 **[ReGlyph PDF](https://github.com/15016623369a-spe/reglyph-pdf)**　给扫描件和扁平化 PDF 做局部文字编辑。PaddleOCR 定位文字，用户逐页确认替换范围，程序只修复选中区域的背景，再叠加可编辑文字层。项目保留原页供对照，支持导出 PDF 和 PowerPoint。[编辑器架构](https://github.com/15016623369a-spe/reglyph-pdf/blob/main/docs/architecture.md)
 
-**[FitCheck](https://github.com/15016623369a-spe/bojililun)**　训练计划和实际完成的组数经常对不上。我把训练页和回顾页接到[同一份训练日志](https://github.com/15016623369a-spe/bojililun/blob/main/lib/training-log.ts)，统计时只算实际完成的训练。我负责的[记忆层](https://github.com/15016623369a-spe/bojililun/blob/main/lib/memory.ts)把需要长期保留的约束和每次训练事件分开管理，写入长期记忆前先确认。
+**[FitCheck](https://github.com/15016623369a-spe/bojililun)**　计划做五组，实际做了三组，周报里就该只算三组。我把训练页和回顾页接到[同一份训练日志](https://github.com/15016623369a-spe/bojililun/blob/main/lib/training-log.ts)，避免重复计数。我负责的[记忆层](https://github.com/15016623369a-spe/bojililun/blob/main/lib/memory.ts)把需要长期保留的约束和每次训练事件分开管理，写入长期记忆前先确认。
 
 **[学以成片](https://github.com/15016623369a-spe/xue-yi-cheng-pian-agent)**　把课后笔记做成教学视频。模型按原文出处规划讲稿和分镜，人工审阅后，Python 调度本地语音、Remotion 和 FFmpeg。制作任务会保存状态，改动讲稿后可复用未受影响的素材。[任务恢复与渲染流程](https://github.com/15016623369a-spe/xue-yi-cheng-pian-agent/blob/main/docs/public/ARCHITECTURE.md)
 
