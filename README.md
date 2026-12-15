@@ -4,11 +4,15 @@
 <a href="#user-content-统计建模"><img src="./assets/index-modeling.svg" alt="Modeling" width="20%"></a><a href="#user-content-视觉与信息融合"><img src="./assets/index-vision.svg" alt="Vision" width="20%"></a><a href="#user-content-agent-系统"><img src="./assets/index-agents.svg" alt="Agents" width="20%"></a><a href="#user-content-应用与工具"><img src="./assets/index-apps.svg" alt="Apps" width="20%"></a><a href="#user-content-学习与复现"><img src="./assets/index-notes.svg" alt="Notes" width="20%"></a>
 </p>
 
-我叫 Jace，在川大读应用统计硕士，研究方向是信息融合。
+我叫 Jace，在川大读应用统计硕士，研究信息融合。平时写代码，也撸铁。
 
-我对新东西没什么抵抗力，尤其是附了代码的论文。看到有意思的模型就想跑个 demo，跑完又忍不住换几个随机种子，补个对照组，看看刚才让我兴奋的那点提升，有多少是运气。
+刚做完一组卧推，我最不想练的就是打字。和队友做 [FitCheck](https://github.com/15016623369a-spe/bojililun) 时，我从画交互稿一路写到数据库。选好动作，重量默认填上次的。记完一组，休息计时自动开始。
 
-至于「就试半小时」，这大概是我做过最不靠谱的估计。
+我也喜欢拆开新工具看它们怎么跑。写 [RepoLedger](https://github.com/15016623369a-spe/repoledger) 时，我会故意让 Agent 跑到一半崩掉，再翻日志看它重启后能不能接着干，有没有把同一件事干两遍。
+
+碰到附了代码的新论文，我通常只打算试半小时。然后换几个随机种子，补个对照组，看看那点提升有多少是运气。
+
+目前最不靠谱的估计，依然是「半小时」。
 
 ## 统计建模
 
@@ -61,7 +65,7 @@ X-Learner 相对响应模型的 Qini 高 **0.0112**。但把触达比例固定�
 
 ### [RepoLedger](https://github.com/15016623369a-spe/repoledger)　可以中断的仓库助手
 
-把 Git 仓库编成带源码出处的 Wiki，代码变更后只更新受影响的页面。模型请求、工具结果和人工审批都追加到 `events.jsonl`。进程退出后，`resume` 从日志重建状态，`replay` 可以检查当时读过哪些代码。
+RepoLedger 把 Git 仓库编成带源码出处的 Wiki，代码变更后只更新受影响的页面。我把模型请求、工具结果和人工审批写进同一份[追加式日志](https://github.com/15016623369a-spe/repoledger/blob/main/agent/events.py)。如果进程在写到半行时崩溃，重启后先备份残缺的字节，再根据完整事件[判断下一步](https://github.com/15016623369a-spe/repoledger/blob/main/agent/loop.py)。`replay` 可以回查当时读过哪些代码。
 
 我在同一份代码上测试了 30 道问答。27 对可比结果中，纯源码组严格判分 **27/27**，开放 Wiki 的组是 **25/27**。复查发现两次失分都出在 JSON 格式上。这也是我保留原始回答和评分规则的原因。
 
@@ -92,7 +96,7 @@ X-Learner 相对响应模型的 Qini 高 **0.0112**。但把触达比例固定�
 
 **[ReGlyph PDF](https://github.com/15016623369a-spe/reglyph-pdf)**　给扫描件和扁平化 PDF 做局部文字编辑。PaddleOCR 定位文字，用户逐页确认替换范围，程序只修复选中区域的背景，再叠加可编辑文字层。项目保留原页供对照，支持导出 PDF 和 PowerPoint。[编辑器架构](https://github.com/15016623369a-spe/reglyph-pdf/blob/main/docs/architecture.md)
 
-**[FitCheck](https://github.com/15016623369a-spe/bojililun)**　我参与开发的健身手账。可以点选肌群排动作，也可以口述训练记录。我负责的[记忆层](https://github.com/15016623369a-spe/bojililun/blob/main/lib/memory.ts)把需要长期保留的约束和每次训练事件分开管理，写入长期记忆前先确认。训练页和回顾页共用[训练日志](https://github.com/15016623369a-spe/bojililun/blob/main/lib/training-log.ts)，同一节训练只计一次。
+**[FitCheck](https://github.com/15016623369a-spe/bojililun)**　训练计划和实际完成的组数经常对不上。我把训练页和回顾页接到[同一份训练日志](https://github.com/15016623369a-spe/bojililun/blob/main/lib/training-log.ts)，统计时只算实际完成的训练。我负责的[记忆层](https://github.com/15016623369a-spe/bojililun/blob/main/lib/memory.ts)把需要长期保留的约束和每次训练事件分开管理，写入长期记忆前先确认。
 
 **[学以成片](https://github.com/15016623369a-spe/xue-yi-cheng-pian-agent)**　把课后笔记做成教学视频。模型按原文出处规划讲稿和分镜，人工审阅后，Python 调度本地语音、Remotion 和 FFmpeg。制作任务会保存状态，改动讲稿后可复用未受影响的素材。[任务恢复与渲染流程](https://github.com/15016623369a-spe/xue-yi-cheng-pian-agent/blob/main/docs/public/ARCHITECTURE.md)
 
