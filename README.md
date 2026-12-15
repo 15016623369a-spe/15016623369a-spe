@@ -1,25 +1,114 @@
-# Jace
+<a href="https://github.com/15016623369a-spe/creditrisk-e2e"><img width="100%" src="./assets/weekly-gini.svg" alt="Jace · 四川大学应用统计 · CreditRisk 最后 15 周的 LightGBM 与评分卡 Gini 对比"></a>
 
-我在四川大学读应用统计，研究方向是信息融合。最近在做信贷风控和因果推断，也写一些用来调试和评测 Agent 的工具。
+<p align="center">
+  <a href="#统计建模">统计建模</a>　 ·　 <a href="#视觉与信息融合">视觉与信息融合</a>　 ·　 <a href="#agent-系统">Agent 系统</a>　 ·　 <a href="#应用与工具">应用与工具</a>　 ·　 <a href="#学习与复现">学习与复现</a>
+</p>
+
+我是 Jace，四川大学应用统计硕士研究生，研究方向是信息融合。最近在研究两个问题：模型把人排得更准，能给实际决策带来多少收益？给编程 Agent 多加一层工具，又该怎么判断它有没有用？
 
 ## 统计建模
 
-**[UpliftOpt](https://github.com/15016623369a-spe/upliftopt-e2e)** · [实验报告](https://github.com/15016623369a-spe/upliftopt-e2e/blob/main/reports/causal_uplift_report.md)
+### [CreditRisk](https://github.com/15016623369a-spe/creditrisk-e2e)　跨周期信贷风险
 
-如果广告只能投给 30% 的用户，按增量效果排序，能比按访问概率排序多带来多少访问？
+页头的两条线来自 Home Credit 的最后 **15 周**。我用 DuckDB 聚合约 152 万笔申请的历史记录，按审批时间把 92 周拆成训练、验证和留出期。分箱和 WOE 只在训练期拟合，漂移筛查与概率校准在留出期之前完成。
 
-在 Criteo 的离线实验里，X-Learner 的 Qini 更高，但两种策略的全体访问率估计只差 **+0.0047 个百分点**，95% 置信区间为 [−0.0228, +0.0322] 个百分点。这个预算下，我还不能断言换策略有收益。
+在 80% 通过率的离线模拟中，多表评分卡和调参后 LightGBM 对应的坏账率分别为 **1.08% 和 0.65%**。我把两种模型意见相反的申请单独拿出来，检查换入和换出人群的违约率。另一个发现是，删掉漂移特征可以降低分数 PSI，但在这组治理实验里，全特征基线的 Gini Stability 最高。
 
-**[CreditRisk](https://github.com/15016623369a-spe/creditrisk-e2e)** · [建模报告](https://github.com/15016623369a-spe/creditrisk-e2e/blob/main/reports/risk_modeling_report.md)
+<sub>[建模报告](https://github.com/15016623369a-spe/creditrisk-e2e/blob/main/reports/risk_modeling_report.md)　·　[评分卡逐周数据](https://github.com/15016623369a-spe/creditrisk-e2e/blob/main/artifacts/scorecard_metrics.json)　·　[树模型逐周数据](https://github.com/15016623369a-spe/creditrisk-e2e/blob/main/artifacts/gbdt_metrics.json)</sub>
 
-用 DuckDB 把 92 周的信贷申请和历史征信记录拼成特征表，留出最后 15 周做时间外验证。我关心的是，评分卡换成树模型后，在相同通过率下，哪些申请会被改判？这两批人的实际违约率相差多少？
+### [UpliftOpt](https://github.com/15016623369a-spe/upliftopt-e2e)　广告增量与预算分配
 
-## 工具与应用
+如果只能触达三成用户，应该优先选最可能访问的人，还是最可能因广告而改变行为的人？我用 Criteo 的随机实验数据比较两种排序，再用 Hillstrom 的三臂邮件实验研究不同渠道之间的预算分配。
 
-| 项目 | 实现 |
+X-Learner 相对响应模型的 Qini 高 **0.0112**。但把触达比例固定在 30% 后，Hájek 估计的全体访问率只相差 **+0.0047 个百分点**，95% 置信区间为 [−0.0228, +0.0322]。这组数据足以区分排序表现，还不足以确认换策略能增加访问。
+
+<sub>[因果估计、预算模拟与实验设计](https://github.com/15016623369a-spe/upliftopt-e2e/blob/main/reports/causal_uplift_report.md)</sub>
+
+## 视觉与信息融合
+
+### [FSCLIP](https://github.com/15016623369a-spe/fsclip-consistency)　少样本图像分类
+
+如果 CLIP 用手写提示识别某种花时经常出错，训练时还要让学到的提示贴近它吗？我冻结 ViT-B/16，只训练 **2,048 个共享提示参数**。用基础类训练图估计每类提示的可靠性，保持平均约束强度不变，再比较固定权重、自适应权重和打乱权重的结果。
+
+| 数据集 | 观察 |
 | --- | --- |
-| [RepoLedger](https://github.com/15016623369a-spe/repoledger) | 从 Git 仓库生成带源码引用的 Wiki。[运行时](https://github.com/15016623369a-spe/repoledger/blob/main/docs/runtime.md)从事件日志恢复中断的工具调用和审批状态。 |
-| [whetstone](https://github.com/15016623369a-spe/whetstone) | 固定模型和任务，每次只改一个运行时组件，比较上下文压缩、工具按需加载等设计的影响。 |
-| [FitCheck](https://github.com/15016623369a-spe/bojililun) | 我参与开发的健身手账。训练页和日历共用[同一份训练记录](https://github.com/15016623369a-spe/bojililun/blob/main/lib/training-log.ts)，避免一次训练被重复统计。 |
+| Flowers102 · 4-shot | 相比固定权重，低可靠组准确率平均提高 3.19 个百分点。基础类与新类准确率的调和均值从 81.12% 升至 81.52%，配对区间仍跨零。 |
+| Oxford-IIIT Pet · 1/4/8-shot | 冻结模型本身已经很准，4-shot 和 8-shot 下每个种子只有 0–1 个低可靠基础类，三个设置都没有稳定优势。 |
 
-还有一组[少样本分类实验](https://github.com/15016623369a-spe/fsclip-consistency)，研究冻结 CLIP 后，按类别调整一致性约束会怎样影响新类别的识别。
+<details>
+<summary>查看 Flowers102 的类别结果与配对实验图</summary>
+
+<a href="https://github.com/15016623369a-spe/fsclip-consistency"><img width="76%" src="https://raw.githubusercontent.com/15016623369a-spe/fsclip-consistency/main/outputs/v2/flowers102_k4/fig_reliability_vs_base_delta.png" alt="Flowers102 各类别的可靠性与准确率变化"></a>
+
+每个点代表一个基础类。左侧低可靠类别的变化幅度最大，部分低可靠类别的准确率也下降了。
+
+<a href="https://github.com/15016623369a-spe/fsclip-consistency"><img width="100%" src="https://raw.githubusercontent.com/15016623369a-spe/fsclip-consistency/main/outputs/v2/flowers102_k4/fig_paired_hm.png" alt="不同随机种子下调和均值的配对比较"></a>
+
+</details>
+
+### [Multi-target tracking](https://github.com/15016623369a-spe/Message-Passing-Algorithms-for-Scalable-Multitarget-Tracking-test)　多传感器目标跟踪
+
+同一个仓库里有两条独立的实验路线。一个从带杂波的量测中推断关联关系，另一个直接预测目标集合。
+
+- **[粒子置信传播 · BP](https://github.com/15016623369a-spe/Message-Passing-Algorithms-for-Scalable-Multitarget-Tracking-test/blob/main/docs/IMPLEMENTATION.md)**　把 Meyer 等人的 MATLAB 实现移植到 Python，保留粒子重采样和传感器更新顺序，增加 BP 收敛记录、近零分母保护与 OSPA 诊断。
+- **[Transformer · MT3](https://github.com/15016623369a-spe/Message-Passing-Algorithms-for-Scalable-Multitarget-Tracking-test/blob/main/experiments/mt3/docs/EXPERIMENT_REPORT.md)**　把 Pinto 等人的代码整理成可逐格运行的 Notebook，验证训练、权重重载与 GOSPA 评估。短程训练后两组预测都未通过 0.9 的存在概率阈值，误差全部来自漏检，尚未复现论文精度。
+
+## Agent 系统
+
+### [RepoLedger](https://github.com/15016623369a-spe/repoledger)　可以中断的仓库助手
+
+把 Git 仓库编成带源码出处的 Wiki，代码变更后只更新受影响的页面。模型请求、工具结果和人工审批都追加到 `events.jsonl`。进程退出后，`resume` 从日志重建状态，`replay` 可以检查当时读过哪些代码。
+
+我在同一份代码上测试了 30 道问答。27 对可比结果中，纯源码组严格判分 **27/27**，开放 Wiki 的组是 **25/27**。复查发现两次失分都出在 JSON 格式上。这也是我保留原始回答和评分规则的原因。
+
+<sub>[运行时设计](https://github.com/15016623369a-spe/repoledger/blob/main/docs/runtime.md)　·　[配对评测与失分复查](https://github.com/15016623369a-spe/repoledger/blob/main/docs/week4.md)</sub>
+
+### [whetstone](https://github.com/15016623369a-spe/whetstone)　编程 Agent 的消融实验
+
+怎样把模型能力和运行时配置的影响分开？我把代码修复任务按上下文压力分层，分别改变工具定义加载方式、上下文裁剪和子任务委派，保存执行轨迹供回放。
+
+一次排查中，我把工具按需加载和裁剪预算拆成 **2 × 2** 对照。在 `multi-bug-a` 上，预算为 12,000 时两种加载方式都通过 3/3，收紧到 2,500 后都变成 0/3。这个任务上，裁剪预算解释了原先看似由工具加载造成的差异。
+
+<sub>[实验日志与撤回记录](https://github.com/15016623369a-spe/whetstone/blob/main/docs/lab-notebook.md)　·　[裁剪预算对照](https://github.com/15016623369a-spe/whetstone/blob/main/docs/rerun-2026-11-29/trim-isolation.md)　·　[CLI](https://github.com/15016623369a-spe/whetstone/blob/main/src/cli.ts)</sub>
+
+### 见数　从查表到核对业务口径
+
+**[Text2SQL Agent](https://github.com/15016623369a-spe/text2sql-agent)**　用户问「9 月营收」时，系统先确认是否扣除退款。追问「只看华南」会沿用已经确认的月份与口径。支持 Excel、SQLite 和只读 PostgreSQL，每轮都能展开 SQL、查看筛选条件并导出结果。[逐步演示](https://github.com/15016623369a-spe/text2sql-agent/blob/main/docs/demo.md)
+
+**[Agentic RAG](https://github.com/15016623369a-spe/jianshu-react)**　如果两个月执行不同的退款政策，同一条 SQL 也可能算错。这个版本先检索生效公告和产品手册，核对版本后再执行只读查询。证据不足时补查或拒答。在自建的 150 题评测中，确定性流程通过 146 题，加入模型兜底后通过 150 题。[评测条件与结果](https://github.com/15016623369a-spe/jianshu-react/blob/main/docs/v3-m5-release-report.md)
+
+## 应用与工具
+
+<p align="center">
+<a href="https://github.com/15016623369a-spe/synapse-zhimai"><img width="46%" src="https://raw.githubusercontent.com/15016623369a-spe/synapse-zhimai/main/docs/screenshots/03-graph.png" alt="Synapse 知脉 · 分区知识图谱"></a>
+<a href="https://github.com/15016623369a-spe/reglyph-pdf"><img width="51%" src="https://raw.githubusercontent.com/15016623369a-spe/reglyph-pdf/main/docs/assets/workspace.png" alt="ReGlyph PDF · 扫描文档编辑工作区"></a>
+</p>
+
+**[Synapse · 知脉](https://github.com/15016623369a-spe/synapse-zhimai)**　个人文档检索与知识图谱。BM25 和本地向量检索先合并候选，再按文档分配片段名额，减少单篇长文占满上下文的情况。答案能回到原文，文档、概念和标签也能在分区图谱里浏览。联网补充的资料经过确认才入库。
+
+**[ReGlyph PDF](https://github.com/15016623369a-spe/reglyph-pdf)**　给扫描件和扁平化 PDF 做局部文字编辑。PaddleOCR 定位文字，用户逐页确认替换范围，程序只修复选中区域的背景，再叠加可编辑文字层。项目保留原页供对照，支持导出 PDF 和 PowerPoint。[编辑器架构](https://github.com/15016623369a-spe/reglyph-pdf/blob/main/docs/architecture.md)
+
+**[FitCheck](https://github.com/15016623369a-spe/bojililun)**　我参与开发的健身手账。可以点选肌群排动作，也可以口述训练记录。我负责的[记忆层](https://github.com/15016623369a-spe/bojililun/blob/main/lib/memory.ts)把需要长期保留的约束和每次训练事件分开管理，写入长期记忆前先确认。训练页和回顾页共用[训练日志](https://github.com/15016623369a-spe/bojililun/blob/main/lib/training-log.ts)，同一节训练只计一次。
+
+**[学以成片](https://github.com/15016623369a-spe/xue-yi-cheng-pian-agent)**　把课后笔记做成教学视频。模型按原文出处规划讲稿和分镜，人工审阅后，Python 调度本地语音、Remotion 和 FFmpeg。制作任务会保存状态，改动讲稿后可复用未受影响的素材。[任务恢复与渲染流程](https://github.com/15016623369a-spe/xue-yi-cheng-pian-agent/blob/main/docs/public/ARCHITECTURE.md)
+
+**[Prism · 棱镜](https://github.com/15016623369a-spe/paper-prism)**　我读英文论文时用的 [Agent Skill](https://github.com/15016623369a-spe/paper-prism/blob/main/SKILL.md)。按方法、证据和适用条件整理阅读卡，标注关键结论在原文中的位置。跨论文复用术语编号，遇到相近方法时对照旧卡，记录实验设置和结论分歧，供组会使用。
+
+## 学习与复现
+
+**[上海房价回归](https://github.com/15016623369a-spe/ml-project)**　从 2019 年上海挂牌记录中抽取 3,000 条，用挂牌单价的对数比较线性回归、随机森林与梯度提升。随机森林在 600 条测试样本上的 R² 为 0.8026，[Notebook](https://github.com/15016623369a-spe/ml-project/blob/main/%E4%B8%AD%E5%9B%BD%E5%9F%8E%E5%B8%82%E6%88%BF%E4%BB%B7%E5%9B%9E%E5%BD%92%E9%A1%B9%E7%9B%AE_%E4%BB%A3%E7%A0%81%E4%B8%8E%E8%A7%A3%E9%87%8A.ipynb) 也保留了训练与测试误差差距和变量口径说明。
+
+**[Transformer Learning](https://github.com/15016623369a-spe/transformer-learning)**　用小词表和随机权重逐步实现位置编码、多头注意力、因果掩码与残差连接。最后把各层组装成 [TinyPreNormBlock](https://github.com/15016623369a-spe/transformer-learning/blob/main/C02/lesson05.py)，检查填充位置和张量形状。
+
+**[Hugging Learning](https://github.com/15016623369a-spe/hugging-learning)**　在真实分词器和预训练模型上跟踪一次生成过程。[推理脚本](https://github.com/15016623369a-spe/hugging-learning/blob/main/hugging_learn/lesson08.py)比较贪心解码与采样，打开和关闭 KV 缓存核对输出 token，并用固定种子检查重复采样。
+
+**[Agent Learn](https://github.com/15016623369a-spe/agent-learn)**　从 FastAPI 的请求处理、异常和日志开始，搭建一个生成会议议程、报告提纲和邮件草稿的练习服务。[上下文工程笔记](https://github.com/15016623369a-spe/agent-learn/blob/main/llm/README.md)单独记录输入缺失检查、消息构造与输出验证。
+
+### 上游项目阅读
+
+| 仓库 | 阅读重点 | 原项目 |
+| --- | --- | --- |
+| [Ragent](https://github.com/15016623369a-spe/ragent) | Java RAG 系统如何并行召回关键词、向量和图谱结果，再用 RRF 合并排序。 | [nageoffer/ragent](https://github.com/nageoffer/ragent) |
+| [DocsGPT](https://github.com/15016623369a-spe/DocsGPT) | 多来源文档如何接入知识库，以及数据连接器、检索和问答服务如何协作。 | [arc53/DocsGPT](https://github.com/arc53/DocsGPT) |
+
+<p align="right"><sub><a href="#统计建模">↑ 返回项目起点</a></sub></p>
