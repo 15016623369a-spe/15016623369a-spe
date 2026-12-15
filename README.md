@@ -4,15 +4,9 @@
 <a href="#user-content-统计建模"><img src="./assets/index-modeling.svg" alt="Modeling" width="20%"></a><a href="#user-content-视觉与信息融合"><img src="./assets/index-vision.svg" alt="Vision" width="20%"></a><a href="#user-content-agent-系统"><img src="./assets/index-agents.svg" alt="Agents" width="20%"></a><a href="#user-content-应用与工具"><img src="./assets/index-apps.svg" alt="Apps" width="20%"></a><a href="#user-content-学习与复现"><img src="./assets/index-notes.svg" alt="Notes" width="20%"></a>
 </p>
 
-我叫 Jace，在川大读应用统计硕士，研究信息融合。平时写代码，也撸铁。
+我是 Jace，在川大读应用统计硕士，研究信息融合。喜欢折腾新技术，更喜欢动手把它们做成用得顺手、跑得稳定的产品。
 
-刚做完一组卧推，我最不想练的就是打字。和队友做 [FitCheck](https://github.com/15016623369a-spe/bojililun) 时，我先画了交互稿，再把训练记录从界面做到数据库。选好动作，系统自动带出上次的重量。记完一组，休息计时自动开始。
-
-我也喜欢拆开新工具看它们怎么跑。写 [RepoLedger](https://github.com/15016623369a-spe/repoledger) 时，我会故意让 Agent 跑到一半崩掉，再翻日志看它重启后能不能接着干，有没有把同一件事干两遍。
-
-碰到附了代码的新论文，我通常只打算试半小时。然后换几个随机种子，补个对照组，看看那点提升有多少是运气。
-
-目前最不靠谱的估计，依然是「半小时」。
+学了这么久统计，我估得最不准的还是「就试半小时」。
 
 ## 统计建模
 
