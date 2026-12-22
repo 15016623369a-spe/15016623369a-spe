@@ -18,13 +18,15 @@
 
 <sub>[建模报告](https://github.com/15016623369a-spe/creditrisk-e2e/blob/main/reports/risk_modeling_report.md)　·　[评分卡逐周数据](https://github.com/15016623369a-spe/creditrisk-e2e/blob/main/artifacts/scorecard_metrics.json)　·　[树模型逐周数据](https://github.com/15016623369a-spe/creditrisk-e2e/blob/main/artifacts/gbdt_metrics.json)</sub>
 
-### [UpliftOpt](https://github.com/15016623369a-spe/upliftopt-e2e)　广告增量与预算分配
+### [UpliftOpt](https://github.com/15016623369a-spe/upliftopt-e2e)　营销增量与预算分配
 
-如果只能触达三成用户，应该优先选最可能访问的人，还是最可能因广告而改变行为的人？我用 Criteo 的随机实验数据比较两种排序，再用 Hillstrom 的三臂邮件实验研究不同渠道之间的预算分配。
+预算有限时，该触达谁、发哪种优惠？我先用 Criteo 的 1,398 万条随机实验数据估计每个人的广告增量，再用整数求解器在总预算内给每个人选定一个动作。
 
-X-Learner 相对响应模型的 Qini 高 **0.0112**。但把触达比例固定在 30% 后，Hájek 估计的全体访问率只相差 **+0.0047 个百分点**，95% 置信区间为 [−0.0228, +0.0322]。这组数据足以区分排序表现，还不足以确认换策略能增加访问。
+按模型排序只触达 **30%** 的人，就能保留全量投放 **97%** 的增量访问，95% 区间为 94% 到 102%。这一档普通响应模型也能做到约 97%，两者差值的区间跨零。触达收紧到 10% 时差距才拉开，增量模型保留 81%，响应模型 66%，这是看过多个档位后的探索性结果。
 
-<sub>[因果估计、预算模拟与实验设计](https://github.com/15016623369a-spe/upliftopt-e2e/blob/main/reports/causal_uplift_report.md)</sub>
+多种优惠的分配在五种动作的半合成数据上评价，方案达到理论最优增量的 96% 到 98%。原来的求解器每试一个价格就把所有人重算一遍，改成只重算选择还可能变的人后，一百万人从约 4 秒降到约 **0.4 秒**，名单不变。成本是模拟值，项目没有上线。
+
+<sub>[真实数据报告](https://github.com/15016623369a-spe/upliftopt-e2e/blob/main/reports/causal_uplift_report.md)　·　[多种优惠的分配报告](https://github.com/15016623369a-spe/upliftopt-e2e/blob/main/reports/v4/full/v4f01-r1/report.md)　·　[求解器提速](https://github.com/15016623369a-spe/upliftopt-e2e/blob/main/docs/v4/solver_speed.md)</sub>
 
 ## 视觉与信息融合
 
@@ -34,17 +36,17 @@ X-Learner 相对响应模型的 Qini 高 **0.0112**。但把触达比例固定�
 
 | 数据集 | 观察 |
 | --- | --- |
-| Flowers102 · 4-shot | 相比固定权重，低可靠组准确率平均提高 3.19 个百分点。基础类与新类准确率的调和均值从 81.12% 升至 81.52%，配对区间仍跨零。 |
+| Flowers102 · 4-shot | 10 个训练种子。相比固定权重，低可靠组准确率平均提高 **8.03** 个百分点，基础类与新类准确率的调和均值从 80.69% 升至 81.45%，9 个种子提升。对测试类别重抽样时，区间下限只有 +0.01；与打乱权重相比，区间仍跨零。 |
 | Oxford-IIIT Pet · 1/4/8-shot | 冻结模型本身已经很准，4-shot 和 8-shot 下每个种子只有 0–1 个低可靠基础类，三个设置都没有稳定优势。 |
 
 <details>
 <summary>查看 Flowers102 的类别结果与配对实验图</summary>
 
-<a href="https://github.com/15016623369a-spe/fsclip-consistency"><img width="76%" src="https://raw.githubusercontent.com/15016623369a-spe/fsclip-consistency/main/outputs/v2/flowers102_k4/fig_reliability_vs_base_delta.png" alt="Flowers102 各类别的可靠性与准确率变化"></a>
+<a href="https://github.com/15016623369a-spe/fsclip-consistency"><img width="76%" src="https://raw.githubusercontent.com/15016623369a-spe/fsclip-consistency/main/outputs/v2_1/flowers102_k4_s10/fig_reliability_vs_base_delta.png" alt="Flowers102 各类别的可靠性与准确率变化"></a>
 
-每个点代表一个基础类。左侧低可靠类别的变化幅度最大，部分低可靠类别的准确率也下降了。
+每个点代表一个基础类。左侧低可靠类别的提升最大，13 个低可靠类别里有 1 个下降。
 
-<a href="https://github.com/15016623369a-spe/fsclip-consistency"><img width="100%" src="https://raw.githubusercontent.com/15016623369a-spe/fsclip-consistency/main/outputs/v2/flowers102_k4/fig_paired_hm.png" alt="不同随机种子下调和均值的配对比较"></a>
+<a href="https://github.com/15016623369a-spe/fsclip-consistency"><img width="100%" src="https://raw.githubusercontent.com/15016623369a-spe/fsclip-consistency/main/outputs/v2_1/flowers102_k4_s10/fig_paired_hm.png" alt="不同随机种子下调和均值的配对比较"></a>
 
 </details>
 
